@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel</title>
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+    <h1>Admin Panel</h1>
+    
+    <button id="refresh-btn">Refresh data</button>
+    <button onclick="window.location.href='../app/index.html'">View Home Page As User</button>
+    <section id="api-monitoring">
+        <h2>API Monitoring</h2>
+        <button id="check-api-btn">Check API Status</button>
+        <p>API Status: <span id="api-status">Unknown</span></p>
+        <p>Success Requests: <span id="success-counter">0</span></p>
+        <p>Error Requests: <span id="error-counter">0</span></p>
+        <button id="reset-counters-btn">Reset Counters</button>
+
+    </section>
+
+    <section id="content-management">
+        <h2>Add New Content</h2>
+        <form id="add-content-form">
+            <select id="type">
+                <option value="movies">Movie</option>
+                <option value="series">Series</option>
+            </select>
+            <input type="text" id="omdb-id" placeholder="Enter OMDb ID">
+            <button type="submit">Add Content</button>
+        </form>
+    </section>
+    <section id="single-actions">
+        <h2>Delete Item</h2>
+        <select id="typeToDelete">
+            <option value="movie">Movie</option>
+            <option value="series">Series</option>
+        </select>
+        <input type="text" id="delete-omdb-id" placeholder="OMDB ID to delete">
+        <button id="delete-item-button">Delete Item</button>
+
+    </section>
+    <section id="bulk-actions">
+        <h2>Bulk Actions</h2>
+        <button id="bulk-delete-btn">Delete Selected</button>
+        <button id="export-btn">Export Data as CSV</button>
+        <input type="file" id="import-btn" accept=".csv,.json">
+        <button id="backup-btn">Backup Data</button>
+        <input type="file" id="restore-btn" accept=".json">
+    </section>
+    <button id="view-movies-list-btn">View Movies</button>
+    <section id="content-movies-listing">
+        <span class="modal-close">&times;</span>
+            <div class="d-flex align-items-center justify-content-center">
+                <form class="search-model-form" id="movies-search-form" >
+                    <input type="text" id="movies-search-input" placeholder="Search Movie.....">
+                    <button type="submit">search</button>
+                </form>
+            </div>
+    
+        <h2>Movies List</h2>  
+        <div id="movies-list"></div>
+    </section>
+    <button id="view-series-list-btn">View Series</button>
+    <section id="content-series-listing">
+        <span class="modal-close">&times;</span>
+        <div class="d-flex align-items-center justify-content-center">
+            <form class="search-model-form" id="series-search-form" >
+                <input type="text" id="series-search-input" placeholder="Search Series.....">
+                <button type="submit">search</button>
+            </form>
+        </div>
+        <h2>Series List</h2>
+        <div id="series-list"></div>
+    </section>
+
+    <div id="details-modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h2 class="modal-title"></h2>
+            <div class="modal-body"></div>
+        </div>
+    </div>
+
+    <div id="edit-modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h2>Edit Content</h2>
+            <form id="edit-content-form">
+                <input type="text" id="edit-title" placeholder="Title">
+                <input type="text" id="edit-year" placeholder="Year">
+                <input type="text" id="edit-genre" placeholder="Genre">
+                <input type="text" id="edit-rating" placeholder="Rating">
+                <input type="text" id="edit-type" placeholder="Type">
+                <input type="text" id="edit-votes" placeholder="Votes">
+                <input type="text" id="edit-actors" placeholder="Actors">
+                <input type="time" id="edit-updatetime" placeholder="Updatetime">
+                <input type="text" id="edit-released" placeholder="Released">
+                <input type="text" id="edit-download" placeholder="DownloadUrl">
+                <input type="text" id="edit-subtitle" placeholder="SubtitleUrl">
+                <input type="text" id="edit-poster" placeholder="PosterUrl">
+                <input type="text" id="edit-trailer" placeholder="TrailerUrl">
+                <textarea id="edit-plot" placeholder="Plot"></textarea>
+                <button type="submit">Save Changes</button>
+            </form>
+        </div>
+    </div>
+
+    <button id="reset-storage-button">Reset Storage</button>
+
+    <button id="logout-btn">Logout</button>
+    
+    <script src="../js/tempAdminFirestore.js" ></script>
+    <script src="../js/tempfireStorage.js" ></script>
+    <script src="../js/offline-storage.js"></script>
+    <script src="../js/imprt.js" defer></script>
+    <script src="../js/admin.js"></script>
+</body>
+</html>

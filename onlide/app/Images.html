@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <link rel="stylesheet" href="style.cs">
+<title>YouTube Comment Section</title>
+<style>
+
+  #comments-container {
+    width: 80%;
+    margin: 20px auto;
+  }
+  .comment {
+    margin-bottom: 20px;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 10px;
+    position: relative;
+  }
+  .comment img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    margin-right: 10px;
+  }
+  .comment .comment-header {
+    display: block;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+  }
+  .comment .comment-header .tagged-user {
+    color: #007bff;
+    font-weight: bold;
+  }
+  .comment .comment-text {
+    font-size: 16px;
+    color: green
+  }
+  .comment .comment-footer {
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    color: green;
+    margin-top: 5px;
+  }
+  .comment .comment-footer button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    margin-right: 10px;
+  }
+  .comment-input textarea{
+    width:100%;
+  }
+  .comment-labels{
+    color:green;
+  }
+
+</style>
+</head>
+<body>
+<div id="comments-container1"></div>
+<div class="comment-input" id="comment_input1">
+  <input type="text" id="numberID1" placeholder="Enter your number"><br>
+  <input type="text" id="comment-name1" placeholder="Your Name"><br>
+  <textarea id="comment-text1" placeholder="Write your comment..."></textarea><br>
+  <button onclick="postComment(1)">Post Comment</button>
+</div>
+
+<script>
+let postcounts = 0;
+let replycounts = 0;
+let rreplycounts = 0;
+  // Function to post a comment
+  function postComment(listnum) {
+
+    var mainnumber = document.getElementById("numberID"+listnum).value.trim();
+    var commenterName = document.getElementById("comment-name"+listnum).value.trim();
+    var commentText = document.getElementById("comment-text"+listnum).value.trim();
+
+    if (commenterName !== "" && commentText !== "") {
+
+      var commentContainer = document.getElementById("comments-container"+listnum);
+      var commentDiv = document.createElement("div");
+      commentDiv.classList.add("comment");
+      var currentDate = new Date();
+      var commentDate = currentDate.toLocaleString();
+      commentDiv.innerHTML = `
+        <div class="comment-header">
+          <div class = "comment-labels">
+            <img src="https://via.placeholder.com/50" alt="User Avatar">
+            <strong id = "parentCommentername${mainnumber}">${commenterName}</strong> - ${commentDate}
+          </div>
+          <div class="comment-text">${commentText}</div>
+          <div style="display:flex;">
+            <button onclick="toggleLikes(${mainnumber})">👍</button>
+            <button onclick="toggleDislikes(${mainnumber})">👎</button>
+            <button onclick="toggleComments(${mainnumber})">comments</button>
+          </div>
+        </div>
+
+        <div class="comment-footer">
+          <span id="likes${mainnumber}"></span> Likes - <span id="dislikes${mainnumber}"></span> Dislikes
+        </div>
+
+        <div class="reply-form" id="replyform${mainnumber}" >
+          <input type="text" id="replyernumber${mainnumber}" placeholder="Enter your number"><br>
+          <input type="text" id="reply-name${mainnumber}" placeholder="Your Name"><br>
+          <textarea id="replyText${mainnumber}" placeholder="Write your reply..."></textarea><br>
+          <button onclick="postReply(${mainnumber})">Post Reply</button>
+          <div class="response" id="commentresponse${mainnumber}" ></div>
+        </div>
+      `;
+      commentContainer.appendChild(commentDiv);
+      document.getElementById("comment-name").value = "";
+      document.getElementById("comment-text").value = "";
+      document.getElementById("replyform"+mainnumber).style.display = "none";
+      postcounts++;
+
+    } else {
+      alert("Please enter your name and a comment!");
+    }
+
+  }
+
+
+  // Function to toggle likes
+  function toggleLikes(id) {
+    if(document.getElementById('likes'+id).innerText === ''){
+      document.getElementById('likes'+id).innerText = 0;
+      document.getElementById('likes'+id).innerText = parseInt(document.getElementById('likes'+id).innerText) + 1;
+    }else {
+      document.getElementById('likes'+id).innerText = parseInt(document.getElementById('likes'+id).innerText) + 1;
+    }
+
+  }
+
+  // Function to toggle dislikes
+  function toggleDislikes(id) {
+    if(document.getElementById('dislikes'+id).innerText === ''){
+      document.getElementById('dislikes'+id).innerText = 0;
+      document.getElementById('dislikes'+id).innerText = parseInt(document.getElementById('dislikes'+id).innerText) + 1;
+    }else {
+      document.getElementById('dislikes'+id).innerText = parseInt(document.getElementById('dislikes'+id).innerText) + 1;
+    }
+  }
+  // Function to toggle comments
+  function toggleComments(id) {
+    const commentSection = document.getElementById('replyform'+id);
+    commentSection.style.display = commentSection.style.display === 'none' ? 'block' : 'none';
+  }
+
+  // Function to post a reply
+  function postReply(mainnumber) {
+
+    var number = document.getElementById("replyernumber"+mainnumber).value.trim();
+    var commenterName = document.getElementById("reply-name"+mainnumber).value.trim();
+    var replyText = document.getElementById("replyText"+mainnumber).value.trim();
+    var parentCommenter = document.getElementById("parentCommentername"+mainnumber).innerText;
+    var parentComment = document.getElementById("commentresponse"+mainnumber);
+
+    if (commenterName !== "" && replyText !== "") {
+
+      var replyDiv = document.createElement("div");
+      replyDiv.classList.add("comment");
+      var currentDate = new Date();
+      var replyDate = currentDate.toLocaleString();
+      replyDiv.innerHTML = `
+        <div class="comment-header">
+          <div class = "comment-labels">
+            <img src="" alt="User Avatar">
+            <strong id = "parentCommentername${number}" >${commenterName}</strong> - ${replyDate}
+            <span class="tagged-user">Replying to ${parentCommenter}</span>
+          </div>
+          <div class="comment-text">${replyText}</div>
+          <div style="display:flex;">
+            <button onclick="toggleLikes(${number})">👍</button>
+            <button onclick="toggleDislikes(${number})">👎</button>
+            <button onclick="toggleComments(${number})">comments</button>
+          </div>
+        </div>
+
+        <div class="comment-footer">
+          <span id="likes${number}"></span> Likes - <span id="dislikes${number}"></span> Dislikes
+        </div>
+        <div class="reply-form" id="replyform${number}" >
+          <input type="text" id="replyernumber${number}" placeholder="Enter your number"><br>
+          <input type="text" id="reply-name${number}" placeholder="Your Name"><br>
+          <textarea id="replyText${number}" placeholder="Write your reply..."></textarea><br>
+          <button onclick="postRReply(${number},${mainnumber})">Reply</button>
+          <div class="response" id="commentresponse${mainnumber}" ></div>
+        </div>
+      `;
+      parentComment.appendChild(replyDiv);
+      document.getElementById("replyform"+number).style.display = "none";
+      postcounts++;
+
+    } else {
+      alert("Please enter your name and a reply!");
+    }
+  }
+
+
+  // Function to post a replys reply
+  function postRReply(number,mainnumber) {
+    var num = document.getElementById("replyernumber"+number).value.trim();
+    var commenterName = document.getElementById("reply-name"+number).value.trim();
+    var replyText = document.getElementById("replyText"+number).value.trim();
+    var parentCommenter = document.getElementById("parentCommentername"+number).innerText;
+    var parentComment = document.getElementById("commentresponse"+mainnumber);
+
+    if (commenterName !== "" && replyText !== "") {
+
+      var replyDiv = document.createElement("div");
+      replyDiv.classList.add("comment");
+      var currentDate = new Date();
+      var replyDate = currentDate.toLocaleString();
+      replyDiv.innerHTML = `
+        <div class="comment-header">
+          <div class = "comment-labels">
+            <img src="" alt="User Avatar">
+            <strong id = "parentCommentername${num}" >${commenterName}</strong> - ${replyDate}
+            <span class="tagged-user">Replying to ${parentCommenter}</span>
+          </div>
+          <div class="comment-text">${replyText}</div>
+          <div style="display:flex;">
+            <button onclick="toggleLikes(${num})">👍</button>
+            <button onclick="toggleDislikes(${num})">👎</button>
+            <button onclick="toggleComments(${num})">comments</button>
+          </div>
+        </div>
+
+        <div class="comment-footer">
+          <span id="likes${num}"></span> Likes - <span id="dislikes${num}"></span> Dislikes
+        </div>
+        <div class="reply-form" id="replyform${num}" >
+          <input type="text" id="replyernumber${num}" placeholder="Enter your number"><br>
+          <input type="text" id="reply-name${num}" placeholder="Your Name"><br>
+          <textarea id="replyText${num}" placeholder="Write your reply..."></textarea><br>
+          <button onclick="postRReply(${num},${mainnumber})">Reply</button>
+          <div class="response" id="commentresponse${mainnumber}" ></div>
+        </div>
+      `;
+      parentComment.appendChild(replyDiv);
+      document.getElementById("replyform"+num).style.display = "none";
+      postcounts++;
+
+    } else {
+      alert("Please enter your name and a reply!");
+    }
+  }
+
+
+</script>
+</body>
+</html>

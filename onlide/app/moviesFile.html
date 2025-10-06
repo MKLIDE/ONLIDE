@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+
+<html lang="en" dir="ltr">
+ <head>
+   <title>movies</title>
+   <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+   <link rel="stylesheet" href="style.css">
+   <!-- Css Styles -->
+   <link rel="stylesheet" href="css/bootstrap.min.css" type="text/css">
+   <link rel="stylesheet" href="css/font-awesome.min.css" type="text/css">
+   <link rel="stylesheet" href="css/elegant-icons.css" type="text/css">
+   <link rel="stylesheet" href="css/jquery-ui.min.css" type="text/css">
+   <link rel="stylesheet" href="css/magnific-popup.css" type="text/css">
+   <link rel="stylesheet" href="css/owl.carousel.min.css" type="text/css">
+   <link rel="stylesheet" href="css/slicknav.min.css" type="text/css">
+   <link rel="stylesheet" href="css/style.css" type="text/css">
+
+ </head>
+
+ <body id="movies">
+   <!-- fixed <header> ---->
+   <!-- Header Section Begin -->
+    <header class="webheader">
+      <div class="container-fluid" >
+          <div class="row" >
+              <div class="col-xl-3 col-lg-2 " >
+                  <div class="header__logo ">
+                    <h2>ONLIDE</h2>
+
+                  </div>
+              </div>
+              <div class="col-xl-6 col-lg-7">
+                  <nav class="header__menu">
+                      <ul>
+                        <li><a href="./index.html">HOME</a>
+                          <ul class="dropdown">
+                              <li><a href="userprofile.html">PROFILE</a></li>
+                          </ul>
+                        </li>
+                          <li><a href="forum.html">FORUM</a>
+                          <ul class="dropdown">
+                              <li><a href="./trailers.html">TRAILERS</a></li>
+                              <li><a href="./articles.html">ARTICLES</a></li>
+                          </ul>
+                          </li>
+
+                          <li><a href="trending.html">TRENDING</a>
+                            <ul class="dropdown">
+                              <li><a href="trendingm.html">Current Movies</a></li>
+                              <li><a href="trendings.html" >Current Series</a></li>
+                             <li><a href="trendingcm.html" >Classic Movies</a></li>
+                             <li><a href="trendingcs.html" >Classic Series</a></li>
+                            </ul>
+                          </li>
+                          <li><a href="latest.html">LATEST</a>
+                              <ul class="dropdown">
+                                <li><a href="latestm.html" >Latest Movies</a></li>
+                                <li><a href="latests.html" >Latest Series</a></li>
+                              </ul>
+                          </li>
+                          <li class="active"><a href="moviesFile.html">MOVIES</a>
+                            <ul class="dropdown">
+                              <li><a href="hollywoodm.html">Hollywood Movies</a></li>
+                              <li><a href="koreanm.html">Korean Movies</a></li>
+                              <li><a href="bollym.html">Bollywood Movies</a></li>
+                              <li><a href="mzansim.html">Mzansi Movies</a></li>
+                             <li><a href="nollywoods.html">Nollywood Movies</a></li>
+                             <li><a href="classics.html">Classic Movies</a></li>
+                            </ul>
+                          </li>
+                          <li><a href="seriesFile.html">SERIES</a>
+                            <ul class="dropdown">
+                              <li><a href="hollywoods.html">Hollywood series</a></li>
+                              <li><a href="koreans.html" >Korean series</a></li>
+                              <li><a href="bollys.html" >Bollywood series</a></li>
+                              <li><a href="mzansis.html" >Mzansi series</a></li>
+                             <li><a href="nollywoods.html">Nollywood series</a></li>
+                             <li><a href="classics.html" >Classic series</a></li>
+                            </ul>
+                          </li>
+                      </ul>
+                  </nav>
+              </div>
+              <div class="col-lg-3">
+                  <div class="header__right">
+                      <div class="header__right__auth">
+                          <a class="login login-switch" >Login</a>
+                          <a class="register register-switch" >Register</a>
+                      </div>
+                      <ul class="header__right__widget">
+                        <li></li>
+                      </ul>
+                  </div>
+              </div>
+          </div>
+
+          <div class="search-canvas-open d-flex search-switch">
+            <span class=" icon_search search-switch"></span>
+            <p class="search-label search-switch"> Search here...</p>
+          </div>
+
+
+          <div class="canvas__open">
+              <i class="fa fa-bars"></i>
+          </div>
+      </div>
+      <!-- Offcanvas Menu Begin -->
+      <div class="offcanvas-menu-overlay"></div>
+      <div class="offcanvas-menu-wrapper">
+        <br>
+          <div class="offcanvas__close">+</div>
+          <ul class="offcanvas__widget">
+
+          </ul>
+          <div class="offcanvas__logo">
+
+
+          </div>
+          <div id="mobile-menu-wrap"></div>
+          <div class="offcanvas__auth">
+              <a class="login login-switch" >Login</a>
+              <a class="register register-switch" >Register</a>
+          </div>
+      </div>
+      <!-- Offcanvas Menu End -->
+    </header>
+   <!-- Header Section End -->
+    <button id="scrollButton" onclick="scrollToTop()">↑</button>
+
+    <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+      <symbol id="homeicon" viewBox="0 0 16 16">
+        <path d="M8.354 1.146a.5.5 0 0 0-.708 0l-6 6A.5.5 0 0 0 1.5 7.5v7a.5.5 0 0 0 .5.5h4.5a.5.5 0 0 0 .5-.5v-4h2v4a.5.5 0 0 0 .5.5H14a.5.5 0 0 0 .5-.5v-7a.5.5 0 0 0-.146-.354L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293L8.354 1.146zM2.5 14V7.707l5.5-5.5 5.5 5.5V14H10v-4a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0-.5.5v4H2.5z"/>
+      </symbol>
+    </svg>
+
+     <div class="black-box-container margin-top-50">
+
+     <div class="bread-switch black-box-container ">
+      <nav aria-label="breadcrum" >
+        <ol class="breadcrum">
+          <li class="breadcrumb-item" >
+            <a class="link-body-emphasis" href="index.html">
+                 <svg class="bi" width="16" height="16" style="fill:blue;"><use xlink:href="#homeicon"></use></svg>
+                 <span class="visually-hidden">Home</span>
+               </a>
+             </li>
+           <li class="breadcrumb-item">
+             <a class="link-body-emphasis fw-semibold text-decoration-none" href="videos.html">Videos</a>
+           </li>
+           <li class="breadcrumb-item active">
+             Movies
+           </li>
+         </ol>
+       </nav>
+     </div>
+     <!-- Search Begin -->
+     <div class="search-model">
+         <div class="h-100 d-flex align-items-center justify-content-center">
+             <div class="search-close-switch">+</div>
+             <form class="search-model-form" >
+                 <input type="text" id="nsearch-input" placeholder="Search here.....">
+                 <span id="nsearchbt" class="icon_search icon-click" onclick="rendernsearching()"></span>
+             </form>
+         </div>
+       </div>
+     <!-- Search End -->
+     <!-- Search results Begin  -->
+     <div class="normalsearchResults ">
+       <div class="black-box-container">
+         <nav aria-label="breadcrum" id="searchbreadID">
+           <!-- Render Breadcrumb Here -->
+         </nav>
+       </div>
+       <div class="advance-container " >
+         <!-- Advance search filter will be displayed here  -->
+       </div>
+       <div class="movie-container " >
+           <!-- Render Search results Here -->
+       </div>
+       <nav class="Pagination-container">
+         <ul id="searchpagination" class="pagination">
+             <!-- Add more page links as needed -->
+         </ul>
+       </nav>
+     </div>
+     <!-- Search results End  -->
+
+     <!-- Specific Movie/Series Data Begin  -->
+       <div class="movie-specific-container" >
+         <!-- Render a specific movie/Series  -->
+       </div>
+     <!-- Specific Movie/Series Data End  -->
+      <div class="page-switch" >
+        <div class = "movies-gallery-container margin-top-minus-16"  >
+            <div class = "movies-gallery " >
+                <div class = "movies" >
+                  <h4><a href="hollywoodm.html">HOLLYWOOD MOVIES</a></h4>
+                  <div class = "movies-card-md" >
+                    <section class="movies-section" id="bghwmID">
+                      <!-- Display movies here --->
+                    </section>
+                    <div class="button-more-container">
+                        <button class="button-more" type="button"  onclick="window.location.href='hollywoodm.html'">
+                          <span class="sr-only">More</span>
+                          More
+                        </button>
+                    </div>
+                </div>
+              </div>
+
+              <div class = "movies" >
+                <h4><a href="koreanm.html">KOREAN MOVIES</a></h4>
+                <div class = "movies-card-md">
+                  <section class="movies-section" id="bgknmID">
+                    <!-- Display movies here --->
+                  </section>
+                   <div class="button-more-container">
+                       <button class="button-more" type="button" onclick="window.location.href='koreanm.html'">
+                         <span class="sr-only">More</span>
+                         More
+                       </button>
+                   </div>
+               </div>
+            </div>
+
+
+
+        <div class = "movies" >
+          <h4><a href="nollywoodm.html">NOLLYWOOD MOVIES</a></h4>
+          <div class = "movies-card-md">
+              <section class="movies-section" id="bgnwmID">
+                <!-- Display movies here --->
+              </section>
+            <div class="button-more-container">
+                <button class="button-more" type="button" onclick="window.location.href='nollywoodm.html'">
+                  <span class="sr-only">More</span>
+                  More
+                </button>
+            </div>
+          </div>
+        </div>
+
+
+            <div class = "movies" >
+              <h4><a href="bollym.html">BOLLYWOOD MOVIES</a></h4>
+              <div class = "movies-card-md">
+                <section class="movies-section" id="bgbwmID">
+                  <!-- Display movies here --->
+                </section>
+                 <div class="button-more-container">
+                     <button class="button-more" type="button" onclick="window.location.href='bollym.html'">
+                       <span class="sr-only">More</span>
+                       More
+                     </button>
+                 </div>
+             </div>
+            </div>
+
+
+          <div class = "movies" >
+             <h4><a href="mzansim.html">MZANSI MOVIES</a></h4>
+             <div class = "movies-card-md">
+                <section class="movies-section" id="bgmzmID">
+                  <!-- Display movies here --->
+                </section>
+                <div class="button-more-container">
+                    <button class="button-more" type="button" onclick="window.location.href='mzansim.html'">
+                      <span class="sr-only">More</span>
+                      More
+                    </button>
+                </div>
+            </div>
+          </div>
+
+
+
+          <div class = "movies" >
+             <h4><a href="classicm.html">CLASSIC MOVIES</a></h4>
+             <div class = "movies-card-md">
+                   <section class="movies-section" id="bgcmID">
+                     <!-- Display movies here --->
+                   </section>
+                   <div class="button-more-container">
+                       <button class="button-more" type="button" onclick="window.location.href='classicm.html'">
+                         <span class="sr-only">More</span>
+                         More
+                       </button>
+                   </div>
+               </div>
+            </div>
+
+
+      </div>
+     </div>
+     </div>
+    </div>
+    <!-- Login Section Begin -->
+      <Section class="login-model">
+        <div class="login-container">
+          <div class="h-100 d-flex align-items-center justify-content-center">
+              <div class="search-close-switch login-close-switch" style="background-color:lightgrey;color:black">+</div>
+              <div class="filter-container" style="background-color:black;padding:5px;" >
+                <h1>Login</h1>
+                <form id="loginForm">
+                    <label for="username" style="color:white;">Username:</label>
+                    <input type="text" id="login-username" style="width:100%;" id="username" name="username" required>
+                    <label for="password" style="color:white;">Password:</label>
+                    <input type="password" id="login-userpassword" style="width:100%;" id="password" name="password" required>
+
+                      <div class="button-more-container">
+                          <button id="loginbtn" class="button-more" type="submit">
+                            <span class="sr-only">Login</span>
+                            Login
+                          </button>
+                      </div>
+                </form>
+                <p id="loginMessage" style="color:white;"></p>
+              </div>
+          </div>
+      </div>
+      </section>
+   <!-- Login Section End -->
+
+   <!-- Register Section Begin -->
+      <section class="register-model">
+        <div class="register-container">
+          <div class="h-100 d-flex align-items-center justify-content-center">
+              <div class="search-close-switch register-close-switch" style="background-color:lightgrey;color:black">+</div>
+              <div class="filter-container" style="background-color:black;padding:5px;" >
+                <h1>Registration</h1>
+              <form id="registrationForm">
+                  <label for="username" style="color:white;">Username:</label>
+                  <input id="register-username" type="text" style="width:100%;" id="username" name="username" required>
+                  <label for="email" style="color:white;">Email:</label>
+                  <input id="register-email" type="email" style="width:100%;" id="email" name="email" required>
+                  <label for="password" style="color:white;">Password:</label>
+                  <input id="register-userpassword1" type="password" style="width:100%;" id="password" name="password" required>
+                  <div class="button-more-container">
+                      <button id="registerbtn" class="button-more" type="submit">
+                        <span class="sr-only">Sign-up</span>
+                        Sign-up
+                      </button>
+                  </div>
+              </form>
+              <p style="color:white;" id="registrationMessage"></p>
+              </div>
+          </div>
+      </div>
+    </section>
+   <!-- Register Section Begin -->
+<div id="footerID" class="BoxM2" >
+    <!--footer--->
+</div>
+
+<script src="../js/tempAdminFirestore.js"></script>
+<script src="../js/tempfireStorage.js"></script>
+<script src="../js/offline-storage.js"></script>
+ 
+<script src="myscript.js"></script>
+<script src="../js/search.js"></script>
+<script src="../service-worker.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/lazyload.js"></script>
+<script src="../js/storage-manager.js" defer></script>
+<!-- Js Plugins -->
+<script src="js/jquery-3.3.1.min.js"></script>
+<script src="js/jquery.slicknav.js"></script>
+<script src="js/owl.carousel.min.js"></script>   
+<script src="js/main.js"></script>
+ </body>
+</html>

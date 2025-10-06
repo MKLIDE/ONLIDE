@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie and Series Search</title>
+    <style>
+        .movie {
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            padding: 10px;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+        }
+        .movie img {
+            width: 100px;
+            height: 150px;
+            margin-right: 20px;
+        }
+        .rating span {
+            font-size: 20px;
+            color: gold;
+            margin-right: 2px;
+        }
+        .rating span.empty {
+            color: lightgray;
+        }
+        .season {
+            margin-left: 20px;
+            margin-bottom: 10px;
+        }
+        .episode {
+            margin-left: 40px;
+        }
+    </style>
+</head>
+<body>
+    <input type="text" id="search-input" placeholder="Enter movie or series title">
+    <button onclick="searchMovie()">Search</button>
+    <div id="movies-container"></div>
+    <script>
+        function timeAgo(date) {
+            const now = new Date();
+            const secondsPast = (now.getTime() - date.getTime()) / 1000;
+
+            if (secondsPast < 60) {
+                return `${Math.round(secondsPast)}s ago`;
+            }
+            if (secondsPast < 3600) {
+                return `${Math.round(secondsPast / 60)}m ago`;
+            }
+            if (secondsPast <= 86400) {
+                return `${Math.round(secondsPast / 3600)}h ago`;
+            }
+            if (secondsPast <= 2592000) {
+                return `${Math.round(secondsPast / 86400)}d ago`;
+            }
+            if (secondsPast <= 31104000) {
+                return `${Math.round(secondsPast / 2592000)}mo ago`;
+            }
+            return `${Math.round(secondsPast / 31104000)}y ago`;
+        }
+
+        function searchMovie() {
+            const title = document.getElementById('search-input').value;
+            if (!title) {
+                alert('Please enter a movie or series title');
+                return;
+            }
+
+            const xhr = new XMLHttpRequest();
+            xhr.addEventListener('readystatechange', function () {
+                if (this.readyState === this.DONE) {
+                    const response = JSON.parse(this.responseText);
+                    if (response.Response === "True") {
+                        let movies = JSON.parse(localStorage.getItem('moviesDB4')) || [];
+
+                        // Check for duplicates
+                        const movieExists = movies.some(movie => movie.imdbID === response.imdbID);
+                        if (!movieExists) {
+                            response.uploadTime = new Date().toISOString();  // Store the current time
+                            movies.push(response);
+                            localStorage.setItem('moviesDB4', JSON.stringify(movies));
+                        }
+                        renderMovies();
+                    } else {
+                        alert('Movie or series not found');
+                    }
+                }
+            });
+
+            xhr.open('GET', `https://www.omdbapi.com/?t=${title}&apikey=c33b6cbc`);
+            xhr.send(null);
+        }
+
+        function fetchSeasonDetails(imdbID, seasonNumber, callback) {
+            const xhr = new XMLHttpRequest();
+            xhr.addEventListener('readystatechange', function () {
+                if (this.readyState === this.DONE) {
+                    const response = JSON.parse(this.responseText);
+                    if (response.Response === "True") {
+                        callback(null, response);
+                    } else {
+                        callback(response.Error, null);
+                    }
+                }
+            });
+
+            xhr.open('GET', `https://www.omdbapi.com/?i=${imdbID}&Season=${seasonNumber}&apikey=c33b6cbc`);
+            xhr.send(null);
+        }
+
+        function renderMovies() {
+            const movies = JSON.parse(localStorage.getItem('moviesDB4'));
+            if (!movies || movies.length === 0) {
+                document.getElementById('movies-container').innerText = 'No movie or series data available';
+                return;
+            }
+            
+            const movieContainer = document.getElementById('movies-container');
+            movieContainer.innerHTML = '';  // Clear existing content
+
+            movies.forEach(movie => {
+                const movieElement = document.createElement('div');
+                movieElement.classList.add('movie');
+                const uploadDate = new Date(movie.uploadTime);
+                const timeAgoText = timeAgo(uploadDate);
+                movieElement.innerHTML = `
+                    <img src="${movie.Poster}" alt="${movie.Title} Poster">
+                    <div>
+                        <h2>${movie.Title} (${movie.Year})</h2>
+                        <p><strong>Type:</strong> ${movie.Type.charAt(0).toUpperCase() + movie.Type.slice(1)}</p>
+                        <p><strong>Rated:</strong> ${movie.Rated}</p>
+                        <p><strong>Runtime:</strong> ${movie.Runtime}</p>
+                        <p><strong>Directors:</strong> ${movie.Director}</p>
+                        <p><strong>Writers:</strong> ${movie.Writer}</p>
+                        <p><strong>Actors:</strong> ${movie.Actors}</p>
+                        <p><strong>Genres:</strong> ${movie.Genre}</p>
+                        <p><strong>Country:</strong> ${movie.Country}</p>
+                        <p><strong>Rating:</strong> ${movie.imdbRating}</p>
+                        <p><strong>ID:</strong> ${movie.imdbID}</p>
+                        <div class="rating">
+                            ${renderStars(movie.imdbRating)}
+                        </div>
+                        <p><strong>Uploaded:</strong> ${timeAgoText}</p>
+                        ${movie.Type === 'series' ? `<p><strong>Seasons:</strong> ${movie.totalSeasons}</p>` : ''}
+                        <div id="${movie.imdbID}-seasons"></div>
+                    </div>
+                `;
+                movieContainer.appendChild(movieElement);
+
+                if (movie.Type === 'series') {
+                    for (let season = 1; season <= movie.totalSeasons; season++) {
+                        const seasonKey = `${movie.imdbID}-season-${season}`;
+                        const seasonData = JSON.parse(localStorage.getItem(seasonKey));
+                        if (seasonData) {
+                            renderSeason(movie.imdbID, seasonData);
+                        } else {
+                            fetchSeasonDetails(movie.imdbID, season, (err, seasonData) => {
+                                if (err) {
+                                    console.error(err);
+                                    return;
+                                }
+                                localStorage.setItem(seasonKey, JSON.stringify(seasonData));
+                                renderSeason(movie.imdbID, seasonData);
+                            });
+                        }
+                    }
+                }
+            });
+        }
+
+        function renderSeason(imdbID, seasonData) {
+            const seasonsContainer = document.getElementById(`${imdbID}-seasons`);
+            const seasonElement = document.createElement('div');
+            seasonElement.classList.add('season');
+            seasonElement.innerHTML = `<h3>Season ${seasonData.Season}</h3>`;
+            seasonData.Episodes.forEach(episode => {
+                const episodeElement = document.createElement('div');
+                episodeElement.classList.add('episode');
+                episodeElement.innerHTML = `
+                    <p><strong>Episode ${episode.Episode}:</strong> ${episode.Title} (${episode.Released})</p>
+                    <p><strong>Rating:</strong> ${episode.imdbRating}</p>
+                `;
+                seasonElement.appendChild(episodeElement);
+            });
+            seasonsContainer.appendChild(seasonElement);
+        }
+
+        function renderStars(rating) {
+            const maxStars = 5;
+            const fullStars = Math.floor(rating / 2);
+            const halfStars = Math.ceil((rating / 2) - fullStars);
+            const emptyStars = maxStars - fullStars - halfStars;
+
+            let starsHTML = '';
+            for (let i = 0; i < fullStars; i++) {
+                starsHTML += '<span>&#9733;</span>'; // Full star
+            }
+            if (
+halfStars === 1) {
+                starsHTML += '<span>&#9733;</span>'; // Full star for half
+            }
+            for (let i = 0; i < emptyStars; i++) {
+                starsHTML += '<span class="empty">&#9733;</span>'; // Empty star
+            }
+
+            return starsHTML;
+        }
+
+        // Render movies on page load if data is already in local storage
+        document.addEventListener('DOMContentLoaded', renderMovies);
+    </script>
+    <script src="myscript.js"></script>
+</body>
+</html>
